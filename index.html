@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Studio | Banking Transaction Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.5" width="23" height="23">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+            </svg>
+            <span>sorting studio</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="nav-link active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.5" width="19" height="19">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Overview
+            </a>
+
+            <a href="#visualizer" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.5" width="19" height="19">
+                    <path d="M4 19V5M4 19h17"/>
+                    <path d="M8 15l4-5 3 3 5-7"/>
+                </svg>
+                Visualizer
+            </a>
+
+            <a href="#comparison" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.5" width="19" height="19">
+                    <path d="M7 7h13l-3-3M20 7l-3 3M17 17H4l3 3M4 17l3-3"/>
+                </svg>
+                Comparison
+            </a>
+
+            <a href="#complexity" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.5" width="19" height="19">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+                Complexity
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#overview" class="nav-link logout-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.5" width="19" height="19">
+                    <path d="M10 17l5-5-5-5M15 12H3"/>
+                    <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+                </svg>
+                Home
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- CENTER DASHBOARD -->
+    <main class="main-content" id="overview">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-text">Welcome back,</p>
+                <h1>Sorting Studio</h1>
+                <p class="subtitle">Banking Transaction Management</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">S</div>
+            </div>
+
+        </header>
+
+
+        <!-- COMPACT BANNER -->
+        <section class="welcome-banner">
+
+            <div class="banner-content">
+                <p>Banking transaction analytics</p>
+                <h2>Organize transactions. Understand algorithms.</h2>
+            </div>
+
+            <button class="banner-notification" type="button" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.6" width="20" height="20">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+            </button>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" width="17" height="17">
+                        <path d="M4 5h16M4 12h16M4 19h16"/>
+                    </svg>
+                </div>
+                <h2 id="totalRecords">8</h2>
+                <span>Total records</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" width="17" height="17">
+                        <path d="M4 7h16M4 12h10M4 17h6"/>
+                    </svg>
+                </div>
+                <h2 id="currentGap">—</h2>
+                <span>Current gap / digit</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" width="17" height="17">
+                        <path d="M4 19V5M4 19h16"/>
+                        <path d="M8 15l3-4 3 2 5-7"/>
+                    </svg>
+                </div>
+                <h2 id="comparisons">0</h2>
+                <span>Comparisons</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" width="17" height="17">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                </div>
+                <h2 class="status-text" id="sortStatus">Ready</h2>
+                <span id="statusDescription">Waiting to start</span>
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTIONS -->
+        <section class="content-section" id="visualizer">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Transactions</h2>
+                    <p class="section-subtitle">Manage and sort banking transaction IDs</p>
+                </div>
+
+                <span class="time-filter">All time</span>
+            </div>
+
+
+            <!-- INPUT -->
+            <div class="input-area">
+
+                <label for="transactionInput">Transaction IDs</label>
+
+                <textarea id="transactionInput">45, 12, 89, 23, 56, 10, 78, 34</textarea>
+
+                <div class="input-actions">
+                    <button class="secondary-button" id="randomButton">
+                        ↻ Random IDs
+                    </button>
+
+                    <button class="secondary-button" id="resetButton">
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- VISUALIZATION -->
+            <div class="visualization-area">
+
+                <div class="visualization-heading">
+                    <h3>Array visualization</h3>
+                    <span id="stepCounter">Step 0 / 0</span>
+                </div>
+
+                <div class="array-container" id="arrayContainer">
+                    <p class="empty-message">
+                        Start sorting to see the visualization.
+                    </p>
+                </div>
+
+                <div class="legend">
+                    <span><i class="legend-dot normal"></i> Normal</span>
+                    <span><i class="legend-dot active"></i> Active</span>
+                    <span><i class="legend-dot sorted"></i> Sorted</span>
+                </div>
+
+            </div>
+
+
+            <!-- ALGORITHM EXPLANATION -->
+            <div class="message-box">
+                <span>Algorithm explanation</span>
+                <p id="stepMessage">
+                    Enter transaction IDs and click Start Sorting.
+                </p>
+            </div>
+
+
+            <!-- CONTROLS -->
+            <div class="control-buttons">
+
+                <button class="primary-button" id="startButton">
+                    ▶ Start Sorting
+                </button>
+
+                <button class="secondary-button" id="previousButton" disabled>
+                    ← Previous
+                </button>
+
+                <button class="secondary-button" id="nextButton" disabled>
+                    Next →
+                </button>
+
+                <button class="secondary-button" id="playButton" disabled>
+                    ▶ Play
+                </button>
+
+            </div>
+
+
+            <!-- RESULTS -->
+            <div class="result-area">
+
+                <div>
+                    <span>Original transactions</span>
+                    <p id="originalOutput">45, 12, 89, 23, 56, 10, 78, 34</p>
+                </div>
+
+                <div>
+                    <span>Sorted transactions</span>
+                    <p id="sortedOutput">Not sorted yet</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALGORITHM COMPARISON -->
+        <section class="content-section" id="comparison">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Algorithm comparison</h2>
+                    <p class="section-subtitle">Understanding the two sorting methods</p>
+                </div>
+            </div>
+
+            <div class="comparison-grid">
+
+                <div class="comparison-card">
+                    <div class="algorithm-icon shell-icon">S</div>
+                    <h3>Shell Sort</h3>
+                    <p>Comparison-based sorting algorithm</p>
+
+                    <div class="comparison-detail">
+                        <span>Worst time</span>
+                        <strong>O(n²)*</strong>
+                    </div>
+
+                    <div class="comparison-detail">
+                        <span>Space</span>
+                        <strong>O(1)</strong>
+                    </div>
+
+                    <div class="comparison-detail">
+                        <span>Method</span>
+                        <strong>Gap-based insertion</strong>
+                    </div>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="algorithm-icon radix-icon">R</div>
+                    <h3>Radix Sort</h3>
+                    <p>Non-comparison-based sorting algorithm</p>
+
+                    <div class="comparison-detail">
+                        <span>Time</span>
+                        <strong>O(d × (n + b))</strong>
+                    </div>
+
+                    <div class="comparison-detail">
+                        <span>Space</span>
+                        <strong>O(n + b)</strong>
+                    </div>
+
+                    <div class="comparison-detail">
+                        <span>Method</span>
+                        <strong>Digit-based sorting</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="footnote">
+                *Shell Sort worst-case complexity shown for the halving gap sequence.
+                Actual performance depends on the gap sequence.
+            </p>
+
+        </section>
+
+
+        <!-- COMPLEXITY -->
+        <section class="content-section" id="complexity">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Complexity overview</h2>
+                    <p class="section-subtitle">Theoretical algorithm analysis</p>
+                </div>
+            </div>
+
+            <div class="complexity-table">
+
+                <div class="table-row table-header">
+                    <span>Property</span>
+                    <span>Shell Sort</span>
+                    <span>Radix Sort</span>
+                </div>
+
+                <div class="table-row">
+                    <span>Best time</span>
+                    <span>Gap-dependent</span>
+                    <span>O(d × (n + b))</span>
+                </div>
+
+                <div class="table-row">
+                    <span>Worst time</span>
+                    <span>O(n²)*</span>
+                    <span>O(d × (n + b))</span>
+                </div>
+
+                <div class="table-row">
+                    <span>Space</span>
+                    <span>O(1)</span>
+                    <span>O(n + b)</span>
+                </div>
+
+                <div class="table-row">
+                    <span>Comparisons</span>
+                    <span>Yes</span>
+                    <span>No</span>
+                </div>
+
+            </div>
+
+            <p class="footnote">
+                n = number of transaction IDs, d = number of digits,
+                b = base (10 for decimal numbers).
+            </p>
+
+        </section>
+
+
+        <footer>
+            DSA Activity 02 · Banking Transaction Management · Python
+        </footer>
+
+    </main>
+
+
+    <!-- RIGHT ANALYTICS PANEL -->
+    <aside class="right-panel">
+
+        <!-- ALGORITHM SELECTOR -->
+        <section class="algorithm-panel">
+
+            <p class="panel-heading">Sorting algorithm</p>
+
+            <div class="algorithm-selector">
+
+                <button class="algorithm-button selected" data-algorithm="shell">
+                    Shell Sort
+                </button>
+
+                <button class="algorithm-button" data-algorithm="radix">
+                    Radix Sort
+                </button>
+
+            </div>
+
+            <p class="selected-description" id="algorithmDescription">
+                Shell Sort compares elements at a gap and gradually reduces
+                the gap until it reaches one.
+            </p>
+
+            <h2 id="selectedAlgorithm" class="hidden-element">Shell Sort</h2>
+
+        </section>
+
+
+        <!-- PERFORMANCE NUMBERS -->
+        <section class="performance-grid">
+
+            <div class="performance-item">
+                <span>Comparisons</span>
+                <h2 id="rightComparisons">0</h2>
+            </div>
+
+            <div class="performance-item">
+                <span>Execution time</span>
+                <h2 id="executionTime">0.0000 ms</h2>
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE CHART -->
+        <section class="chart-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Sorting performance</h3>
+                    <p class="section-subtitle">Progress visualization</p>
+                </div>
+            </div>
+
+            <div class="performance-chart">
+
+                <svg viewBox="0 0 320 155" preserveAspectRatio="none"
+                     role="img" aria-label="Illustrative sorting progress chart">
+
+                    <defs>
+                        <linearGradient id="chartGradient" x1="0" y1="0"
+                                        x2="0" y2="1">
+                            <stop offset="0%" stop-color="#D9CCF5"
+                                  stop-opacity="0.8"/>
+                            <stop offset="100%" stop-color="#D9CCF5"
+                                  stop-opacity="0.05"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M0 125 C35 110 45 95 75 100
+                             S120 65 150 78 S200 35 225 55
+                             S275 25 320 15 L320 155 L0 155 Z"
+                          fill="url(#chartGradient)"/>
+
+                    <path d="M0 125 C35 110 45 95 75 100
+                             S120 65 150 78 S200 35 225 55
+                             S275 25 320 15"
+                          fill="none" stroke="#111111"
+                          stroke-width="2.5" stroke-linecap="round"/>
+
+                    <circle cx="225" cy="55" r="5"
+                            fill="#111111" stroke="#D9CCF5"
+                            stroke-width="4"/>
+
+                </svg>
+
+            </div>
+
+            <div class="chart-labels">
+                <span>Start</span>
+                <span>Progress</span>
+                <span>Complete</span>
+            </div>
+
+            <p class="chart-note">
+                Illustrative progress curve, not measured benchmark data.
+            </p>
+
+        </section>
+
+
+        <!-- ALGORITHM DETAILS -->
+        <section class="details-panel">
+
+            <h3>Algorithm details</h3>
+
+            <div class="detail-row">
+                <span>Time complexity</span>
+                <strong id="timeComplexity">O(n²)*</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Space complexity</span>
+                <strong id="spaceComplexity">O(1)</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Sorting passes</span>
+                <strong id="passes">0</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Progress</span>
+                <strong id="progressLabel">0% completed</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING TIP -->
+        <section class="learning-panel">
+
+            <div class="tip-icon">✦</div>
+
+            <div>
+                <h3>Learning tip</h3>
+                <p>
+                    Shell Sort reduces large movements using gaps.
+                    Radix Sort processes numbers digit by digit.
+                </p>
+            </div>
+
+        </section>
+
+    </aside>
+
+</div>
+
+</body>
+</html>
